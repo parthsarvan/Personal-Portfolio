@@ -1,29 +1,76 @@
-const resumeButton = document.querySelector("#download-resume");
+// Theme Toggle (Light / Dark)
+const themeToggle = document.querySelector("#theme-toggle");
+const rootEl = document.documentElement;
 
-if (resumeButton) {
-  resumeButton.addEventListener("click", () => {
-    window.print();
+const syncThemeButton = () => {
+  if (!themeToggle) return;
+  const isDark = rootEl.getAttribute("data-theme") === "dark";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+};
+
+if (themeToggle) {
+  syncThemeButton();
+  themeToggle.addEventListener("click", () => {
+    const isDark = rootEl.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      rootEl.removeAttribute("data-theme");
+      localStorage.setItem("theme", "light");
+    } else {
+      rootEl.setAttribute("data-theme", "dark");
+      localStorage.setItem("theme", "dark");
+    }
+    syncThemeButton();
   });
 }
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Print / Save Resume PDF
+const printButtons = document.querySelectorAll(".print-trigger");
+const revealTargets = document.querySelectorAll(".card, .highlights-strip, .resume-banner");
 
-const revealTargets = document.querySelectorAll(
-  ".section, .card, .hero-content, .hero-photo, .contact-grid > div"
-);
-
-revealTargets.forEach((element) => element.classList.add("reveal"));
-
-const staggerGroups = document.querySelectorAll(".section, .stack, .grid, .contact-grid");
-staggerGroups.forEach((group) => {
-  const items = group.querySelectorAll("article, li, p");
-  items.forEach((item, index) => {
-    item.classList.add("stagger");
-    item.style.setProperty("--delay", `${Math.min(index * 60, 360)}ms`);
+printButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
+    window.print();
   });
 });
 
-if (!prefersReducedMotion) {
+// One-Click Copy Email
+const copyEmailBtn = document.querySelector("#copy-email");
+if (copyEmailBtn) {
+  let resetTimer;
+  copyEmailBtn.addEventListener("click", async () => {
+    const value = copyEmailBtn.getAttribute("data-copy");
+    if (!value) return;
+
+    try {
+      await navigator.clipboard.writeText(value);
+      copyEmailBtn.textContent = "Copied!";
+      copyEmailBtn.classList.add("is-copied");
+    } catch {
+      const tempInput = document.createElement("input");
+      tempInput.value = value;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      copyEmailBtn.textContent = "Copied!";
+      copyEmailBtn.classList.add("is-copied");
+    }
+
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      copyEmailBtn.textContent = "Copy email";
+      copyEmailBtn.classList.remove("is-copied");
+    }, 2000);
+  });
+}
+
+// Subtle Scroll Reveal
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+revealTargets.forEach((el) => el.classList.add("reveal"));
+
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -33,69 +80,60 @@ if (!prefersReducedMotion) {
         }
       });
     },
-    { threshold: 0.2 }
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
   );
 
-  revealTargets.forEach((element) => revealObserver.observe(element));
+  revealTargets.forEach((el) => revealObserver.observe(el));
 } else {
-  revealTargets.forEach((element) => element.classList.add("is-visible"));
+  revealTargets.forEach((el) => el.classList.add("is-visible"));
 }
 
-const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
+// Scroll Progress & Reliable Active Navigation Scroll-Spy
+const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+const trackedSections = navLinks
+  .map((link) => {
+    const href = link.getAttribute("href");
+    const section = href ? document.querySelector(href) : null;
+    return section ? { link, section } : null;
+  })
   .filter(Boolean);
 
-const quickNav = document.querySelector(".quick-nav");
-const quickNavLabel = document.querySelector(".quick-nav-label");
-const contactFloat = document.querySelector(".contact-float");
-
-if (sections.length) {
-  const navObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const active = navLinks.find(
-            (link) => link.getAttribute("href") === `#${entry.target.id}`
-          );
-          if (active) active.classList.add("active");
-          if (quickNav && quickNavLabel) {
-            quickNavLabel.textContent = active ? active.textContent : "Section";
-            quickNav.classList.add("is-visible");
-          }
-        }
-      });
-    },
-    { threshold: 0.6 }
-  );
-
-  sections.forEach((section) => navObserver.observe(section));
-}
-
-const heroPhoto = document.querySelector(".hero-photo");
-
-const updateEffects = () => {
+const updateScrollState = () => {
   const scrollY = window.scrollY;
-  const docHeight = document.body.scrollHeight - window.innerHeight || 1;
-  const progress = Math.min(Math.max(scrollY / docHeight, 0), 1);
-  document.documentElement.style.setProperty("--spot-x", `${20 + progress * 60}%`);
-  document.documentElement.style.setProperty("--spot-y", `${15 + progress * 70}%`);
-  document.documentElement.style.setProperty("--spot-2x", `${80 - progress * 50}%`);
-  document.documentElement.style.setProperty("--spot-2y", `${60 - progress * 40}%`);
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(Math.max((scrollY / maxScroll) * 100, 0), 100) : 0;
+  rootEl.style.setProperty("--scroll-progress", `${progress}%`);
 
-  if (heroPhoto && !prefersReducedMotion) {
-    heroPhoto.style.setProperty("--hero-parallax", `${scrollY * 0.08}px`);
+  if (!trackedSections.length) return;
+
+  const navOffset = 120;
+  let activePair = trackedSections[0];
+
+  if (maxScroll > 0 && scrollY >= maxScroll - 24) {
+    activePair = trackedSections[trackedSections.length - 1];
+  } else {
+    for (const pair of trackedSections) {
+      if (pair.section.getBoundingClientRect().top <= navOffset) {
+        activePair = pair;
+      }
+    }
   }
 
-  if (contactFloat) {
-    if (scrollY > 240) {
-      contactFloat.classList.add("is-visible");
-    } else {
-      contactFloat.classList.remove("is-visible");
-    }
+  navLinks.forEach((link) => link.classList.remove("active"));
+  activePair.link.classList.add("active");
+};
+
+let ticking = false;
+const onScroll = () => {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      updateScrollState();
+      ticking = false;
+    });
+    ticking = true;
   }
 };
 
-updateEffects();
-window.addEventListener("scroll", updateEffects, { passive: true });
+updateScrollState();
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll, { passive: true });

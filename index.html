@@ -3,132 +3,294 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Parth Sarvan | Personal Portfolio</title>
+    <meta
+      name="description"
+      content="Parth Sarvan — Software Developer & Site Reliability Engineer based in London, UK with 7+ years of experience building and operating resilient enterprise and cloud applications."
+    />
+    <title>Parth Sarvan | Software Developer &amp; Site Reliability Engineer</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='monospace' font-size='14' font-weight='700'%3EPS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (() => {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (!stored && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-content">
-        <div class="hero-content">
-          <div>
-            <p class="eyebrow">Personal Portfolio</p>
-            <h1>Parth Sarvan</h1>
-            <p class="subtitle">
-              Digital resume highlighting education, work experience, and professional projects.
-            </p>
-          </div>
-          <div class="hero-photo">
-            <img src="Parth_Sarvan.jpg" alt="Portrait of Parth Sarvan" />
-          </div>
-        </div>
-      </div>
-      <nav class="site-nav" aria-label="Primary">
-        <div class="container nav-content">
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <nav class="site-nav" aria-label="Primary">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Parth Sarvan — Back to top">
+          <span class="brand-mark" aria-hidden="true">PS</span>
+          <span class="brand-name">Parth Sarvan</span>
+        </a>
+
+        <div class="nav-links">
           <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#certification">Certifications</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
-          <a href="#resume">Resume</a>
+          <a href="#education">Education</a>
+          <a href="#certification">Certifications</a>
           <a href="#contact">Contact</a>
         </div>
-      </nav>
+
+        <div class="nav-actions">
+          <button
+            class="icon-btn"
+            type="button"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Toggle light/dark theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <button class="btn btn-sm btn-secondary print-trigger" type="button">
+            Resume PDF
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>London, England, UK &middot; Software Dev &amp; SRE</span>
+            </div>
+            <h1>Parth Sarvan</h1>
+            <p class="subtitle">
+              Software Developer &amp; Site Reliability Engineer with 7+ years of experience
+              building, scaling, and operating resilient enterprise and cloud applications.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Get in Touch</a>
+              <button class="btn btn-secondary print-trigger" type="button" id="download-resume">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Save Resume PDF</span>
+              </button>
+              <a
+                class="btn btn-ghost"
+                href="https://www.linkedin.com/in/parth-sarvan/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>LinkedIn</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-photo">
+              <img src="Parth_Sarvan.jpg" alt="Portrait of Parth Sarvan" />
+            </div>
+          </div>
+        </div>
+
+        <div class="highlights-strip" aria-label="Career highlights">
+          <div class="highlight-item">
+            <span class="highlight-value">7+ Years</span>
+            <span class="highlight-label">Enterprise &amp; Cloud Engineering</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-value">Apple Inc</span>
+            <span class="highlight-label">Current Client via TCS UK</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-value">AWS Certified</span>
+            <span class="highlight-label">Developer &ndash; Associate</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-value">M.S. in CS</span>
+            <span class="highlight-label">Illinois Institute of Technology</span>
+          </div>
+        </div>
+      </div>
     </header>
-    <div class="quick-nav" aria-hidden="true">
-      <span class="quick-nav-label">About</span>
-    </div>
 
     <main>
       <section id="about" class="section">
         <div class="container">
-          <h2>About Me</h2>
-          <p>
-            I am a results-driven professional focused on building impactful products and solving
-            real-world problems. This portfolio is a living, organized snapshot of my education,
-            career milestones, and the projects that define my expertise.
-          </p>
-        </div>
-      </section>
-
-      <section id="education" class="section">
-        <div class="container">
-          <h2>Education</h2>
-          <div class="stack">
-            <article class="card">
-              <h3>Master of Science</h3>
-              <p class="meta">Illinois Institute of Technology · Chicago, Illinois, USA</p>
-              <p class="meta">2017 – 2019</p>
-              <ul>
-                <li>Computer Science</li>
-                <li>CGPA 3.18/4</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Bachelor of Engineering</h3>
-              <p class="meta">Laurentian University · Sudbury, Ontario, Canada</p>
-              <p class="meta">2016 – 2016</p>
-              <ul>
-                <li>Computer Engineering</li>
-                <li>Internation Experience Program (IEP-2016)</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Bachelor of Engineering</h3>
-              <p class="meta">Sarvajanik College of Engineering and Technology (GTU) · Surat, Gujarat, India</p>
-              <p class="meta">2013 – 2017</p>
-              <ul>
-                <li>Computer Engineering</li>
-                <li>CGPA 8.74/10</li>
-              </ul>
-            </article>
+          <div class="section-split">
+            <div class="section-head">
+              <span class="section-eyebrow">01 / Profile</span>
+              <h2>About Me</h2>
+            </div>
+            <div class="prose-block">
+              <p>
+                I am a London-based Software Developer and Site Reliability Engineer with 7+ years
+                of experience building, modernizing, and operating high-availability enterprise
+                applications across cloud and production environments.
+              </p>
+              <p>
+                My work bridges software engineering and operational reliability&mdash;spanning Java
+                and full-stack development, AWS cloud infrastructure, database optimization,
+                observability with Splunk and AppDynamics, and end-to-end incident and change
+                management to keep mission-critical systems fast, resilient, and scalable.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="certification" class="section">
+      <section id="experience" class="section section-alt timeline-section">
         <div class="container">
-          <h2>Certifications</h2>
-          <div class="stack">
-            <article class="card">
-              <h3>Amazon Web Services (AWS)</h3>
-              <p class="meta">AWS Certified Developer - Associate</p>
-              <p class="meta">2021 – 2024</p>
-              <ul>
-                <li>Successfully passed the AWS Certified Developer – Associate exam</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Project Showcase Competition</h3>
-              <p class="meta">Sarvajanik College of Engineering and Technology (GTU)</p>
-              <p class="meta">2016 – 2017</p>
-              <ul>
-                <li>Home on Phone (HOP) - IOT based Final Year Project</li>
-                <li>Securing 1st Position</li>
-              </ul>
-            </article>
+          <div class="section-head">
+            <span class="section-eyebrow">02 / Career</span>
+            <div class="section-title-row">
+              <h2>Work Experience</h2>
+              <span class="pill pill-accent">7+ Years</span>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section id="experience" class="section timeline-section">
-        <div class="container">
-          <h2>Work Experience · 7+ Years</h2>
-          <div class="stack">
-            <article class="card">
-              <h2>Tata Consultancy Services · Austin, Texas, USA</h2>
-              <h3>Software Engineer</h3>
-              <p class="meta">Apple Inc</p>
-              <p class="meta">May 2022 – Current</p>
-              <ul>
+          <div class="timeline">
+            <article class="card timeline-card is-current">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Software Developer / Software Reliability Engineer</h3>
+                  <p class="card-org">
+                    <span>Tata Consultancy Services</span>
+                    <span class="sep" aria-hidden="true">&middot;</span>
+                    <span class="client-tag">Client: Apple Inc</span>
+                  </p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge is-active">Oct 2026 &ndash; Current</span>
+                  <span class="location-label">London, England, UK</span>
+                </div>
+              </div>
+              <ul class="bullet-list">
+                <li>
+                  Engineer, support, and maintain existing and newly developed production
+                  applications, proactively resolving application, infrastructure, and performance
+                  bottlenecks to uphold high availability and operational excellence.
+                </li>
+                <li>
+                  Contribute to the migration from Genesys-based solutions to Apple&rsquo;s
+                  proprietary platforms, driving application modernization, system integration,
+                  testing, deployment, and seamless production transitions.
+                </li>
+                <li>
+                  Collaborate with software engineering teams to troubleshoot complex production
+                  issues, perform root cause analysis (RCA), and implement permanent code fixes and
+                  long-term reliability improvements.
+                </li>
+                <li>
+                  Leverage AWS cloud services and cloud-native monitoring to maintain application
+                  health, scalability, fault tolerance, and end-to-end operational visibility.
+                </li>
+                <li>
+                  Build and manage Splunk dashboards, alerting rules, and log analytics to enable
+                  real-time anomaly detection, rapid incident investigation, and proactive issue
+                  resolution.
+                </li>
+                <li>
+                  Manage production incidents, problem records, and change requests in ServiceNow,
+                  adhering to rigorous operational and change-management standards.
+                </li>
+              </ul>
+              <div class="tag-row" aria-label="Technologies and focus areas">
+                <span class="tag">AWS</span>
+                <span class="tag">Splunk</span>
+                <span class="tag">ServiceNow</span>
+                <span class="tag">Application Modernization</span>
+                <span class="tag">Production Reliability</span>
+                <span class="tag">RCA</span>
+              </div>
+            </article>
+
+            <article class="card timeline-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Software Engineer / Software Reliability Engineer</h3>
+                  <p class="card-org">
+                    <span>Tata Consultancy Services</span>
+                    <span class="sep" aria-hidden="true">&middot;</span>
+                    <span class="client-tag">Client: Apple Inc</span>
+                  </p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge">May 2022 &ndash; Sep 2026</span>
+                  <span class="location-label">Austin, Texas, USA</span>
+                </div>
+              </div>
+              <ul class="bullet-list">
                 <li>
                   Provided expert-level production support for custom Java/J2EE applications,
-                  ensuring seamless integration with Genesys platforms and rapid resolution of
-                  P0/P1 incidents.
+                  ensuring seamless integration with Genesys platforms and rapid resolution of P0/P1
+                  incidents.
                 </li>
                 <li>
                   Led Genesys integrations by configuring APIs, connectors, and plugins, and
@@ -152,65 +314,118 @@
                   system documentation, and mentored new team members through technical training.
                 </li>
               </ul>
+              <div class="tag-row" aria-label="Technologies and focus areas">
+                <span class="tag">Java / J2EE</span>
+                <span class="tag">Genesys</span>
+                <span class="tag">Oracle</span>
+                <span class="tag">Cassandra</span>
+                <span class="tag">AWS</span>
+                <span class="tag">Splunk</span>
+                <span class="tag">ServiceNow</span>
+              </div>
             </article>
-            <article class="card">
-              <h2>Tata Consultancy Services · Lynchburg, Virginia, USA</h2>
-              <h3>Software Engineer</h3>
-              <p class="meta">Pacific Life Insurance</p>
-              <p class="meta">Aug 2019 – May 2022</p>
-              <ul>
+
+            <article class="card timeline-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Software Engineer / Software Reliability Engineer</h3>
+                  <p class="card-org">
+                    <span>Tata Consultancy Services</span>
+                    <span class="sep" aria-hidden="true">&middot;</span>
+                    <span class="client-tag">Client: Pacific Life Insurance</span>
+                  </p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge">Aug 2019 &ndash; May 2022</span>
+                  <span class="location-label">Lynchburg, Virginia, USA</span>
+                </div>
+              </div>
+              <ul class="bullet-list">
                 <li>
-                  Developed/Enhanced a web-based application to reduce underwriter time required to
-                  make decision by 80%.
+                  Developed and enhanced a web-based underwriting application, reducing the time
+                  required for underwriters to reach decisions by 80%.
                 </li>
                 <li>
-                  Involved in decision making process with the Business Analyst to gather
-                  requirements accordingly.
+                  Partnered with Business Analysts throughout requirements gathering and technical
+                  decision-making.
                 </li>
                 <li>
-                  Leading production team to resolve issues, make necessary code and database
-                  changes in the production.
+                  Led the production support team to resolve incidents and deliver required code and
+                  database changes safely into production.
                 </li>
                 <li>
-                  Optimized the application by 40% through reviewing code and analyzing application
-                  performance using AppDynamics.
+                  Optimized application performance by 40% through targeted code reviews and
+                  end-to-end profiling with AppDynamics.
                 </li>
               </ul>
+              <div class="tag-row" aria-label="Technologies and focus areas">
+                <span class="tag">Web Engineering</span>
+                <span class="tag">AppDynamics</span>
+                <span class="tag">Performance Tuning</span>
+                <span class="tag">Production Support</span>
+              </div>
             </article>
-            <article class="card">
-              <h2>Maned Owl Events, LLC · Chicago, Illinois, USA</h2>
-              <h3>Software Developer Intern</h3>
-              <p class="meta">Oct 2018 – Dec 2018</p>
-              <ul>
+
+            <article class="card timeline-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Software Developer Intern</h3>
+                  <p class="card-org"><span>Maned Owl Events, LLC</span></p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge">Oct 2018 &ndash; Dec 2018</span>
+                  <span class="location-label">Chicago, Illinois, USA</span>
+                </div>
+              </div>
+              <ul class="bullet-list">
                 <li>
-                  Worked on an ongoing Stellar Pay-band web application to assist in building an
-                  NFC compatible block chain project.
+                  Contributed to the Stellar Pay-band web application to help build an
+                  NFC-compatible blockchain payment solution.
                 </li>
                 <li>
-                  Consumed Plesk web hosting platform and word press theme for the development of
-                  the website.
+                  Utilized the Plesk web hosting platform and WordPress themes to build and deploy
+                  the web presence.
                 </li>
               </ul>
+              <div class="tag-row" aria-label="Technologies and focus areas">
+                <span class="tag">Stellar Blockchain</span>
+                <span class="tag">NFC</span>
+                <span class="tag">WordPress</span>
+                <span class="tag">Plesk</span>
+              </div>
             </article>
-            <article class="card">
-              <h2>RK Infratel LTD · Surat, Gujarat, India</h2>
-              <h3>Software Developer Intern</h3>
-              <p class="meta">May 2017 – Jul 2017</p>
-              <ul>
+
+            <article class="card timeline-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Software Developer Intern</h3>
+                  <p class="card-org"><span>RK Infratel LTD</span></p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge">May 2017 &ndash; Jul 2017</span>
+                  <span class="location-label">Surat, Gujarat, India</span>
+                </div>
+              </div>
+              <ul class="bullet-list">
                 <li>
-                  Implemented web services displaying sensor data of temperature, water level, and
-                  the number of gases in the atmosphere, fetched from Street Poles under the banner
-                  of Smart City initiated by Govt. of India.
+                  Implemented web services displaying real-time temperature, water level, and
+                  atmospheric gas readings streamed from Smart City street-pole sensors under the
+                  Government of India initiative.
                 </li>
                 <li>
-                  Developed Restful APIs for maintaining data using iMonnit sensors with Mongo
-                  database.
+                  Developed RESTful APIs to ingest and persist iMonnit sensor telemetry in MongoDB.
                 </li>
                 <li>
-                  Designed Heat Maps and Charts for data visualization and analysis using Google
-                  APIs.
+                  Designed interactive heat maps and charts for environmental data visualization and
+                  analysis using Google APIs.
                 </li>
               </ul>
+              <div class="tag-row" aria-label="Technologies and focus areas">
+                <span class="tag">RESTful APIs</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">IoT Telemetry</span>
+                <span class="tag">Google APIs</span>
+              </div>
             </article>
           </div>
         </div>
@@ -218,125 +433,454 @@
 
       <section id="skills" class="section">
         <div class="container">
-          <h2>Skills</h2>
-          <div class="grid">
-            <article class="card">
-              <h3>Technical</h3>
-              <ul>
-                <li>Java, JavaScript, HTML, SQL, NoSQL, SPL</li>
-                <li>jQuery, Bootstrap, Node.js, Spring Boot</li>
-                <li>Kubernetes, AWS, Git, Linux, Ansible</li>
-              </ul>
+          <div class="section-head">
+            <span class="section-eyebrow">03 / Capabilities</span>
+            <h2>Skills &amp; Technologies</h2>
+          </div>
+
+          <div class="skills-grid">
+            <article class="card skill-card">
+              <div class="skill-card-head">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <h3>Technical</h3>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Languages &amp; Query</span>
+                <div class="tag-row">
+                  <span class="tag">Java / J2EE</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">HTML</span>
+                  <span class="tag">SQL</span>
+                  <span class="tag">NoSQL</span>
+                  <span class="tag">SPL</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Frameworks &amp; APIs</span>
+                <div class="tag-row">
+                  <span class="tag">Spring Boot</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">RESTful APIs</span>
+                  <span class="tag">jQuery</span>
+                  <span class="tag">Bootstrap</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Cloud, Infra &amp; Databases</span>
+                <div class="tag-row">
+                  <span class="tag">AWS</span>
+                  <span class="tag">Kubernetes</span>
+                  <span class="tag">Linux</span>
+                  <span class="tag">Git</span>
+                  <span class="tag">Ansible</span>
+                  <span class="tag">Oracle</span>
+                  <span class="tag">Cassandra</span>
+                  <span class="tag">MongoDB</span>
+                </div>
+              </div>
             </article>
-            <article class="card">
-              <h3>Professional</h3>
-              <ul>
-                <li>Leadership & Mentoring</li>
-                <li>Communication & Collaboration</li>
-              </ul>
+
+            <article class="card skill-card">
+              <div class="skill-card-head">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                  </svg>
+                </span>
+                <h3>SRE &amp; Engineering Practices</h3>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Reliability &amp; Operations</span>
+                <div class="tag-row">
+                  <span class="tag">High Availability</span>
+                  <span class="tag">Fault Tolerance</span>
+                  <span class="tag">Scalability</span>
+                  <span class="tag">Observability &amp; Alerting</span>
+                  <span class="tag">Log Analytics</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Performance &amp; Governance</span>
+                <div class="tag-row">
+                  <span class="tag">Root Cause Analysis (RCA)</span>
+                  <span class="tag">Load Testing</span>
+                  <span class="tag">Performance Tuning</span>
+                  <span class="tag">Incident &amp; Change Management</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Leadership</span>
+                <div class="tag-row">
+                  <span class="tag">Technical Mentoring</span>
+                  <span class="tag">Cross-Functional Collaboration</span>
+                </div>
+              </div>
             </article>
-            <article class="card">
-              <h3>Tools</h3>
-              <ul>
-                <li>Freeform, Miro, Tableau</li>
-                <li>AppDynamics, Splunk, Grafana</li>
-                <li>Service Now, IBM-Filenet, IBM-P8, Genesys</li>
-              </ul>
+
+            <article class="card skill-card">
+              <div class="skill-card-head">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </span>
+                <h3>Tools &amp; Platforms</h3>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Observability &amp; APM</span>
+                <div class="tag-row">
+                  <span class="tag">Splunk</span>
+                  <span class="tag">AppDynamics</span>
+                  <span class="tag">Grafana</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Enterprise &amp; ITSM</span>
+                <div class="tag-row">
+                  <span class="tag">ServiceNow</span>
+                  <span class="tag">Genesys</span>
+                  <span class="tag">IBM FileNet</span>
+                  <span class="tag">IBM P8</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-group-label">Analytics &amp; Collaboration</span>
+                <div class="tag-row">
+                  <span class="tag">Tableau</span>
+                  <span class="tag">Miro</span>
+                  <span class="tag">Freeform</span>
+                </div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="projects" class="section">
+      <section id="projects" class="section section-alt">
         <div class="container">
-          <h2>Projects</h2>
-          <div class="grid">
-            <article class="card">
-              <h3>Home On Phone (HOP)</h3>
-              <p class="meta">Sarvajanik College of Engineering and Technology (GTU) · Surat, Gujarat, India</p>
-              <p class="meta">Aug 2016 – Mar 2017</p>
-              <p>
-                Automated home, using IOT technology by developing android application to control
-                and monitor home appliances. This project had 4 modules:
+          <div class="section-head">
+            <span class="section-eyebrow">04 / Selected Work</span>
+            <h2>Projects</h2>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="card project-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Home On Phone (HOP)</h3>
+                  <p class="card-org">
+                    Sarvajanik College of Engineering and Technology (GTU) &middot; Surat, India
+                  </p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge">Aug 2016 &ndash; Mar 2017</span>
+                </div>
+              </div>
+              <p class="card-summary">
+                End-to-end IoT home automation system controlled and monitored via a custom Android
+                application across four integrated hardware/software modules:
               </p>
-              <ul>
+              <ul class="bullet-list">
                 <li>
-                  Geo-Fenced Security System :- Motion-based surveillance using Raspberry Pi with
-                  image capture and persistent Android alerts.
+                  <strong>Geo-Fenced Security System:</strong> Motion-based surveillance using
+                  Raspberry Pi with automated image capture and persistent Android alerts.
                 </li>
                 <li>
-                  Smart Ambience Control :- Automatic and manual lighting adjustment using LDR-based
-                  ambient sensing.
+                  <strong>Smart Ambience Control:</strong> Automatic and manual lighting adjustment
+                  driven by LDR-based ambient light sensing.
                 </li>
                 <li>
-                  Mailbox Notifier :- Real-time Android notifications with timestamp when mail is
-                  detected.
+                  <strong>Mailbox Notifier:</strong> Real-time Android notifications with timestamps
+                  whenever physical mail is detected.
                 </li>
                 <li>
-                  Smart Charging System :- User-defined battery charging limits to prevent
-                  overcharging and extend battery life.
+                  <strong>Smart Charging System:</strong> User-defined battery charging thresholds
+                  to prevent overcharging and extend battery lifespan.
                 </li>
               </ul>
-              <ul>
-                <li>Programming Languages used :- Lua Scripting, Python, Java.</li>
-                <li>IDE used :- Android Studio</li>
-                <li>Communicating Protocol :- MQTT</li>
-                <li>Hardware used :- Raspberry pi, Pi Cam, NodeMCU, Dimmer Circuit and android phone.</li>
-              </ul>
+              <div class="tag-row" aria-label="Project technologies">
+                <span class="tag">Java</span>
+                <span class="tag">Python</span>
+                <span class="tag">Lua</span>
+                <span class="tag">MQTT</span>
+                <span class="tag">Android Studio</span>
+                <span class="tag">Raspberry Pi</span>
+                <span class="tag">NodeMCU</span>
+              </div>
             </article>
-            <article class="card">
-              <h3>Weather app using Android Studio</h3>
-              <p class="meta">Laurentian University · Sudbury, Ontario, Canada</p>
-              <p class="meta">Jun 2016 – Jul 2016</p>
-              <p>
-                The goal of this app was to display the weather at different locations. Moreover,
-                we can also change the temperature format for displayed temperature (e.g. Celsius
-                and Fahrenheit).
+
+            <article class="card project-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Weather App (Android Studio)</h3>
+                  <p class="card-org">Laurentian University &middot; Sudbury, Ontario, Canada</p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge">Jun 2016 &ndash; Jul 2016</span>
+                </div>
+              </div>
+              <p class="card-summary">
+                Native Android weather client designed to look up forecasts across global locations
+                with configurable temperature units (Celsius and Fahrenheit).
               </p>
-              <ul>
-                <li>Show weather of different Location.</li>
-                <li>Pinpoint location on the map.</li>
-                <li>
-                  Application displayed the data of 7 days for a particular place using the name or
-                  the zip code.
-                </li>
-                <li>Fetched data could be shared with a single click on any social media.</li>
+              <ul class="bullet-list">
+                <li>Real-time weather lookups across multiple locations by city name or ZIP code.</li>
+                <li>Interactive map view to pinpoint and explore selected locations.</li>
+                <li>7-day forecast display with instant unit conversion between &deg;C and &deg;F.</li>
+                <li>One-click sharing of fetched weather summaries across social media apps.</li>
               </ul>
+              <div class="tag-row" aria-label="Project technologies">
+                <span class="tag">Android Studio</span>
+                <span class="tag">Java</span>
+                <span class="tag">Maps Integration</span>
+                <span class="tag">REST APIs</span>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="resume" class="section">
+      <section id="education" class="section">
         <div class="container">
-          <h2>Resume</h2>
-          <p>
-            Add a downloadable PDF resume and a quick summary of your current focus or job search
-            goals.
-          </p>
-          <button class="primary" type="button" id="download-resume">Download Resume</button>
+          <div class="section-head">
+            <span class="section-eyebrow">05 / Academics</span>
+            <h2>Education</h2>
+          </div>
+
+          <div class="three-col-grid">
+            <article class="card edu-card">
+              <span class="date-badge">2017 &ndash; 2019</span>
+              <h3 class="card-title">Master of Science</h3>
+              <p class="card-field">Computer Science</p>
+              <p class="card-org">Illinois Institute of Technology</p>
+              <p class="location-label">Chicago, Illinois, USA</p>
+              <div class="edu-footer">
+                <span class="tag">CGPA 3.18 / 4.0</span>
+              </div>
+            </article>
+
+            <article class="card edu-card">
+              <span class="date-badge">2016</span>
+              <h3 class="card-title">Bachelor of Engineering</h3>
+              <p class="card-field">Computer Engineering</p>
+              <p class="card-org">Laurentian University</p>
+              <p class="location-label">Sudbury, Ontario, Canada</p>
+              <div class="edu-footer">
+                <span class="tag">International Experience Program (IEP-2016)</span>
+              </div>
+            </article>
+
+            <article class="card edu-card">
+              <span class="date-badge">2013 &ndash; 2017</span>
+              <h3 class="card-title">Bachelor of Engineering</h3>
+              <p class="card-field">Computer Engineering</p>
+              <p class="card-org">Sarvajanik College of Engineering and Technology (GTU)</p>
+              <p class="location-label">Surat, Gujarat, India</p>
+              <div class="edu-footer">
+                <span class="tag">CGPA 8.74 / 10</span>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section id="contact" class="section">
+      <section id="certification" class="section section-alt">
         <div class="container">
-          <h2>Contact</h2>
-          <p>
-            I’m always open to discussing new opportunities, collaborations, or interesting
-            projects. Feel free to reach out via email or connect with me on LinkedIn.
-          </p>
+          <div class="section-head">
+            <span class="section-eyebrow">06 / Credentials &amp; Recognition</span>
+            <h2>Certifications &amp; Awards</h2>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="card cert-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">AWS Certified Developer &ndash; Associate</h3>
+                  <p class="card-org">Amazon Web Services (AWS)</p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge">2021 &ndash; 2024</span>
+                </div>
+              </div>
+              <p class="card-summary">
+                Validated cloud development expertise across AWS services, deployment workflows,
+                monitoring, and fault-tolerant cloud architecture.
+              </p>
+            </article>
+
+            <article class="card cert-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Project Showcase Competition</h3>
+                  <p class="card-org">Sarvajanik College of Engineering and Technology (GTU)</p>
+                </div>
+                <div class="card-meta-col">
+                  <span class="date-badge is-active">1st Position</span>
+                  <span class="location-label">2016 &ndash; 2017</span>
+                </div>
+              </div>
+              <p class="card-summary">
+                Awarded 1st place for <strong>Home on Phone (HOP)</strong>, an IoT-based final-year
+                engineering project for smart home automation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="resume" class="section resume-section">
+        <div class="container">
+          <div class="resume-banner">
+            <div class="resume-copy">
+              <span class="section-eyebrow">07 / Offline Copy</span>
+              <h2>Save a Print-Ready Resume</h2>
+              <p>
+                Export a clean, print-optimized PDF directly from this page, or get in touch for a
+                tailored CV for Software Developer or Site Reliability Engineer roles.
+              </p>
+            </div>
+            <div class="resume-actions">
+              <button class="btn btn-primary print-trigger" type="button">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path
+                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+                  ></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Print / Save as PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">08 / Connect</span>
+            <h2>Contact</h2>
+            <p class="section-lead">
+              I&rsquo;m always open to discussing new opportunities, collaborations, or interesting
+              engineering challenges. Feel free to reach out via email or connect on LinkedIn.
+            </p>
+          </div>
+
           <div class="contact-grid">
-            <div>
-              <h3>Email</h3>
-              <p>parthsarvan@gmail.com</p>
+            <div class="card contact-card">
+              <div class="contact-card-top">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <h3>Email</h3>
+              </div>
+              <a class="contact-link" href="mailto:parthsarvan@gmail.com">parthsarvan@gmail.com</a>
+              <button
+                class="copy-btn"
+                type="button"
+                id="copy-email"
+                data-copy="parthsarvan@gmail.com"
+              >
+                Copy email
+              </button>
             </div>
-            <div>
-              <h3>LinkedIn</h3>
-              <p>linkedin.com/in/parth-sarvan/</p>
+
+            <div class="card contact-card">
+              <div class="contact-card-top">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    ></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </span>
+                <h3>LinkedIn</h3>
+              </div>
+              <a
+                class="contact-link"
+                href="https://www.linkedin.com/in/parth-sarvan/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                linkedin.com/in/parth-sarvan
+              </a>
+              <span class="contact-hint">Opens in a new tab &nearr;</span>
             </div>
-            <div>
-              <h3>Location</h3>
-              <p>Round Rock, Texas, USA</p>
+
+            <div class="card contact-card">
+              <div class="contact-card-top">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <h3>Location</h3>
+              </div>
+              <p class="contact-value">London, England, UK</p>
+              <span class="contact-hint">United Kingdom (GMT / BST)</span>
             </div>
           </div>
         </div>
@@ -344,11 +888,22 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <p>© 2026 Parth Sarvan. All rights reserved.</p>
+      <div class="container footer-inner">
+        <p>&copy; 2026 Parth Sarvan. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="mailto:parthsarvan@gmail.com">Email</a>
+          <a
+            href="https://www.linkedin.com/in/parth-sarvan/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a href="#top">Back to top &uarr;</a>
+        </div>
       </div>
     </footer>
-    <a class="contact-float" href="#contact">Contact</a>
-    <script src="script.js"></script>
+
+    <script src="script.js?v=2"></script>
   </body>
 </html>
